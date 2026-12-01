@@ -1,0 +1,24 @@
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  },
+  // wrangler deploy は未指定だと workers.dev / Preview URLs を有効化するため、
+  // ダッシュボードで無効化してもデプロイのたびに戻ってしまう。設定ファイル側で明示的に無効化する。
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
+    },
+    "traces": {
+      "enabled": false,
+      "head_sampling_rate": 1,
+      "persist": true
+    }
+  }
+}
