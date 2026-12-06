@@ -17,6 +17,8 @@ function importAll(r) {
 
 // images配下にあるfavicon.png以外のすべての画像を依存関係に含める（Webpack用）
 const images = importAll(require.context("./images", false, /^(?!.*favicon\.png$).*\.png$|\.jpe?g$|\.svg$/));
+// require.contextは再帰しない設定のため、サブディレクトリのバッジ画像は別途指定する
+const credentialImages = importAll(require.context("./images/credentials", false, /\.png$/));
 
 // 成果物に表示するコンテンツ情報
 const works = {

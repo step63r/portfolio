@@ -240,6 +240,62 @@ main {
   }
 }
 
+.certifications {
+  @extend .mb-lg;
+
+  &__header {
+    & .main-title, .sub-title {
+    text-align: center;
+    }
+  }
+
+  &__inner {
+    @extend .content-width;
+    position: relative;
+    background-color: $cBgGray;
+    // Worksが1列になる幅（md未満）に合わせて、Certificationsも1列で中央揃えにする
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5em;
+    padding: 1.5em 15px;
+
+    @include mq(md) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    @include mq(lg) {
+      padding: 2em 15px;
+    }
+  }
+
+  &__item {
+    width: 180px;
+    max-width: 100%;
+    color: inherit;
+    text-decoration: none;
+    text-align: center;
+
+    @include mq(md) {
+      flex: 0 1 180px;
+    }
+
+    &:hover .certifications__img {
+      transform: scale(1.05);
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: auto;
+    margin: 0 auto 0.6em;
+    transition: transform 0.3s ease;
+  }
+}
+
 .history {
   @extend .mb-lg;
 
